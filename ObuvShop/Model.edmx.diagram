@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c38c0e7297f949e7b639fe1234f4fa52" Name="Diagram1">
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Categories" Width="1.5" PointX="0.75" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.OrderItems" Width="1.5" PointX="5.25" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Orders" Width="1.5" PointX="3" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.PickupPoints" Width="1.5" PointX="0.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Products" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.ProductSizes" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Roles" Width="1.5" PointX="1.5" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Suppliers" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Units" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvShop_UPModel.Users" Width="1.5" PointX="0.75" PointY="18.125" IsExpanded="true" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Products_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_ProductSizes_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvShop_UPModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

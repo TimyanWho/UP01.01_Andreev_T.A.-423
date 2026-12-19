@@ -1,0 +1,277 @@
+﻿<Window x:Class="ObuvShop.Windows.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар"
+        Height="700" Width="980"
+        MinHeight="560" MinWidth="850"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Resources/Icon.ico">
+
+    <Grid Margin="18">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0"
+                Background="#7FFF00"
+                Padding="12,9"
+                Margin="0,0,0,12">
+
+            <TextBlock x:Name="WindowHeading"
+                       Text="Товар"
+                       FontSize="27"
+                       FontWeight="Bold"
+                       Margin="4,0" />
+        </Border>
+
+        <!-- Основная часть -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="290" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Данные товара -->
+                <StackPanel Grid.Column="0"
+                            Margin="0,0,18,0">
+
+                    <Grid x:Name="ProductIdPanel">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="ID товара" />
+                        <TextBox x:Name="ProductIdTextBox"
+                                 Grid.Column="1"
+                                 IsReadOnly="True" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Артикул" />
+                        <TextBox x:Name="ArticleTextBox"
+                                 Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Наименование товара" />
+                        <TextBox x:Name="ProductNameTextBox"
+                                 Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Категория товара" />
+                        <ComboBox x:Name="CategoryComboBox"
+                                  Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Производитель" />
+                        <ComboBox x:Name="ManufacturerComboBox"
+                                  Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Поставщик" />
+                        <ComboBox x:Name="SupplierComboBox"
+                                  Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Цена, руб." />
+                        <TextBox x:Name="PriceTextBox"
+                                 Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Единица измерения" />
+                        <ComboBox x:Name="UnitComboBox"
+                                  Grid.Column="1" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Content="Действующая скидка, %" />
+                        <TextBox x:Name="DiscountTextBox"
+                                 Grid.Column="1" />
+                    </Grid>
+
+                    <Label Content="Описание товара" />
+
+                    <TextBox x:Name="DescriptionTextBox"
+                             Height="82"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" />
+
+                    <!-- Остатки -->
+                    <TextBlock Text="Остатки по размерам"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="4,12,4,4" />
+
+                    <DataGrid x:Name="SizesDataGrid"
+                              Height="220"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              HeadersVisibility="Column"
+                              SelectionMode="Single"
+                              CellEditEnding="SizesDataGrid_CellEditEnding"
+                              Margin="4">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Размер"
+                                                Binding="{Binding ShoeSize, UpdateSourceTrigger=PropertyChanged}"
+                                                Width="*" />
+
+                            <DataGridTextColumn Header="Количество"
+                                                Binding="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                                                Width="*" />
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Left">
+
+                        <Button Content="Добавить размер"
+                                Click="AddSize_Click" />
+
+                        <Button Content="Удалить размер"
+                                Background="#F3B4B4"
+                                Click="RemoveSize_Click" />
+
+                    </StackPanel>
+
+                    <TextBlock x:Name="TotalStockText"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Margin="6,4,4,12" />
+
+                </StackPanel>
+
+                <!-- Фотография товара -->
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Top">
+
+                    <TextBlock Text="Фото товара"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="4,0,4,8" />
+
+                    <Border Background="#FFFFFF"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="1"
+                            Padding="10"
+                            Height="270">
+
+                        <Image x:Name="ImagePreview"
+                               Stretch="Uniform" />
+                    </Border>
+
+                    <Button Content="Выбрать / заменить фото"
+                            Click="BrowseImage_Click"
+                            Margin="4,10,4,4" />
+
+                    <TextBlock Text="Изображение будет сохранено в папку приложения и ограничено размером 300 × 200 пикселей."
+                               TextWrapping="Wrap"
+                               FontSize="14"
+                               Foreground="#555555"
+                               Margin="4,4,4,0" />
+
+                    <TextBlock Text="При отсутствии изображения в каталоге отображается предоставленная заглушка picture.png."
+                               TextWrapping="Wrap"
+                               FontSize="14"
+                               Foreground="#555555"
+                               Margin="4,12,4,0" />
+
+                </StackPanel>
+
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Нижние кнопки -->
+        <Grid Grid.Row="2"
+              Margin="4,12,4,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Удаление доступно только при редактировании -->
+            <Button x:Name="DeleteProductButton"
+                    Grid.Column="0"
+                    Content="Удалить товар"
+                    Width="155"
+                    HorizontalAlignment="Left"
+                    Background="#F3B4B4"
+                    Visibility="Collapsed"
+                    Click="DeleteProduct_Click" />
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="Сохранить"
+                        Width="130"
+                        Click="Save_Click" />
+
+                <Button Content="Отмена"
+                        Width="120"
+                        Background="#EEEEEE"
+                        Click="Cancel_Click" />
+
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</Window>

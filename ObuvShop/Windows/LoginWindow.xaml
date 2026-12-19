@@ -1,0 +1,58 @@
+<Window x:Class="ObuvShop.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+Title="ООО «Обувь» - вход в систему"
+Height="820" Width="640"
+MinHeight="760" MinWidth="560"
+ResizeMode="CanResize"
+WindowStartupLocation="CenterScreen"
+Icon="/Resources/Icon.ico">
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#7FFF00" Padding="18"
+                Margin="0,0,0,18">
+            <StackPanel HorizontalAlignment="Center">
+                <Image Source="/Resources/Icon.png" Width="132" Height="132"
+                       Stretch="Uniform" />
+                <TextBlock Text="ООО «Обувь»" FontSize="32" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,12,0,2" />
+                <TextBlock Text="Информационная система магазина обуви"
+                           FontSize="17" HorizontalAlignment="Center"
+                           TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" BorderBrush="#222222" BorderThickness="1"
+                Padding="18" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Авторизация" FontSize="24" FontWeight="Bold"
+                           Margin="0,0,0,12" />
+                <Label Content="Логин" />
+                <TextBox x:Name="LoginTextBox" />
+                <Label Content="Пароль" />
+                <PasswordBox x:Name="PasswordInput" />
+                <Button Content="Войти" Height="48" Margin="4,14,4,0"
+                        Click="Login_Click" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="2" Text="Или продолжите без авторизации:"
+                   FontSize="17" HorizontalAlignment="Center" Margin="0,0,0,5" />
+
+        <Button Grid.Row="3" Content="Войти как гость" Height="54"
+                FontSize="19" Background="#00FA9A" BorderBrush="#15966C"
+                Margin="4,4,4,12" Click="Guest_Click" />
+
+        <TextBlock Grid.Row="4" Text="Для входа используйте учетные записи из файла user_import.xlsx."
+                   TextWrapping="Wrap" Foreground="#444444"
+                   HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                   Margin="4,10,4,0" />
+    </Grid>
+</Window>

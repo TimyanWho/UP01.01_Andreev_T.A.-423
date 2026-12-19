@@ -1,0 +1,115 @@
+<Window x:Class="ObuvShop.Windows.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление заказами"
+        Height="720" Width="1100"
+        MinHeight="560" MinWidth="900"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Resources/Icon.ico">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и добавление заказа доступны администратору -->
+        <Border Grid.Row="0" Background="#7FFF00" Padding="12,9" Margin="0,0,0,12">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="AddOrderButton"
+                        DockPanel.Dock="Right"
+                        Content="Добавить заказ"
+                        Visibility="Collapsed"
+                        Click="AddOrder_Click" />
+                <StackPanel>
+                    <TextBlock Text="Заказы" FontSize="27" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="4,0" />
+                    <TextBlock x:Name="AdminHintText"
+                               Text="Для редактирования нажмите на карточку заказа. Удаление находится внутри окна заказа."
+                               FontSize="14" TextWrapping="Wrap"
+                               Margin="4,3,4,0" Visibility="Collapsed" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Карточка заказа целиком нажимается администратором -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="OrdersItemsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Tag="{Binding Order}"
+                                BorderBrush="#222222"
+                                BorderThickness="1"
+                                Padding="16"
+                                Margin="4,5,4,9"
+                                Background="#FFFFFF"
+                                Cursor="{Binding CardCursor}"
+                                ToolTip="{Binding CardToolTip}"
+                                MouseLeftButtonUp="OrderCard_MouseLeftButtonUp">
+                            <Grid MinHeight="150">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="230" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding OrderIDText}"
+                                               FontSize="22" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding ArticlesText}"
+                                               FontSize="17" TextWrapping="Wrap"
+                                               Margin="0,6,0,6" />
+                                    <TextBlock FontSize="17">
+                                        <Run Text="Статус: " FontWeight="Bold" />
+                                        <Run Text="{Binding StatusName}" />
+                                    </TextBlock>
+                                    <TextBlock FontSize="17" TextWrapping="Wrap">
+                                        <Run Text="Адрес пункта выдачи: " FontWeight="Bold" />
+                                        <Run Text="{Binding PickupAddress}" />
+                                    </TextBlock>
+                                    <TextBlock FontSize="17">
+                                        <Run Text="Клиент: " FontWeight="Bold" />
+                                        <Run Text="{Binding CustomerName}" />
+                                    </TextBlock>
+                                    <TextBlock FontSize="17">
+                                        <Run Text="Дата заказа: " FontWeight="Bold" />
+                                        <Run Text="{Binding OrderDateText}" />
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <Border Grid.Column="1"
+                                        VerticalAlignment="Stretch"
+                                        BorderBrush="#222222"
+                                        BorderThickness="1,0,0,0"
+                                        Padding="14,4,0,4">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Дата выдачи"
+                                                   FontWeight="Bold" FontSize="17"
+                                                   HorizontalAlignment="Center" />
+                                        <TextBlock Text="{Binding DeliveryDateText}"
+                                                   FontSize="22" FontWeight="Bold"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,6,0,10" />
+                                        <TextBlock Text="Нажмите, чтобы открыть заказ"
+                                                   FontSize="14" TextWrapping="Wrap"
+                                                   TextAlignment="Center"
+                                                   Foreground="#555555"
+                                                   Visibility="{Binding AdminVisibility}" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="4,10,4,0">
+            <Button Content="Назад" Background="#EEEEEE" Width="140"
+                    Click="Back_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
